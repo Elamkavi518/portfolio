@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elamkavi S — Aspiring F1 Race Strategist &amp; Data Analyst</title>
+  <meta name="description" content="Portfolio of Elamkavi S — Aspiring F1 Race Strategist &amp; Data Analyst, final-year B.Tech IT student at M.A.M College of Engineering &amp; Technology, Trichy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3f1ec;
+      --ink: #161514;
+      --night: #0b0b0c;
+      --mist: #9a958c;
+      --glow: #ffd9a0;
+      --pad: clamp(18px, 3.4vw, 48px);
+      --loader-bg: #070707;
+      --night-text: #f1ebe0;
+      --night-muted: #8f887d;
+      --day-muted: #6d675e;
+      --hero-day-ink: #1d1c1a;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      user-select: none;
+    }
+
+    button, a, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--glow);
+      outline-offset: 3px;
+    }
+
+    /* ================= LOADER ================= */
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--loader-bg);
+      color: var(--night-text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px var(--pad);
+      will-change: transform;
+    }
+
+    .loader-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--night-muted);
+    }
+
+    .loader-center {
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      will-change: transform, opacity;
+    }
+
+    .loader-word {
+      font-family: var(--serif);
+      font-size: clamp(46px, 8vw, 92px);
+      letter-spacing: .16em;
+      line-height: 1;
+      display: flex;
+      gap: .02em;
+      font-weight: 400;
+    }
+
+    .loader-word span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(.25em);
+      will-change: transform, opacity;
+    }
+
+    .loader-bar-track {
+      width: min(260px, 60vw);
+      height: 2px;
+      background: rgba(241, 235, 224, .14);
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--glow);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .loader-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--night-muted);
+    }
+
+    .loader-pct {
+      font-variant-numeric: tabular-nums;
+      color: var(--night-text);
+      letter-spacing: .14em;
+    }
+
+    /* ================= FIXED NAV ================= */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 var(--pad);
+      background: var(--paper);
+      color: var(--ink);
+      border-bottom: 1px solid rgba(154, 149, 140, .2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 28px);
+    }
+
+    .nav-link {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      opacity: .72;
+      position: relative;
+    }
+
+    .nav-link.is-active,
+    .nav-link:hover {
+      opacity: 1;
+    }
+
+    .nav-link.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .nav-logo {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: .14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+
+    .nav-loc {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .72;
+    }
+
+    .nav-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      text-decoration: none;
+      border-radius: 50%;
+      opacity: .82;
+    }
+
+    .nav-icon:hover {
+      opacity: 1;
+    }
+
+    .nav-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-idx {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      font-variant-numeric: tabular-nums;
+      opacity: .85;
+    }
+
+    .nav-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+
+    /* ================= VIEWPORT & STACKED SECTIONS ================= */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .section {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      will-change: transform;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .section.is-visible {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .section-dim {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 45;
+      will-change: opacity;
+    }
+
+    /* ================= STAGE (1456x813 PIXEL-LOCKED) ================= */
+    .stage-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100vw, 100vh * 1.791);
+      aspect-ratio: 1456 / 813;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+
+    .stage-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ================= PILL BUTTON & SWITCH ================= */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+
+    .pill-solid {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .switch-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      min-width: 72px;
+      text-align: right;
+    }
+
+    .switch {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(154, 149, 140, .55);
+      background: rgba(22, 21, 20, .14);
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+      will-change: transform;
+    }
+
+    /* ================= SECTION 0: HERO ================= */
+    .hero {
+      background: var(--paper);
+      color: var(--hero-day-ink);
+    }
+
+    .hero-toggle-wrap {
+      position: absolute;
+      top: 92px;
+      right: var(--pad);
+      z-index: 20;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .hero-copy {
+      position: absolute;
+      top: 20vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(820px, 88vw);
+      text-align: center;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .hero-role-cycler {
+      min-height: 1.4em;
+      display: inline-block;
+    }
+
+    .hero-h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(44px, 6.2vw, 92px);
+      line-height: 1;
+      letter-spacing: -.01em;
+      margin: 0 0 26px;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .hero-stats {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      font-size: 12px;
+      letter-spacing: .06em;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .hero-stat strong {
+      font-weight: 600;
+    }
+
+    .hero-foot {
+      position: absolute;
+      left: var(--pad);
+      right: var(--pad);
+      bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      z-index: 15;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .hero-scroll-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ================= SECTION 1: PENDANT / PIT-WALL SPOTLIGHT ================= */
+    .pendant {
+      background: #050607;
+      color: var(--night-text);
+    }
+
+    .pendant-stage-click {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      cursor: pointer;
+    }
+
+    .bloom {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      background: radial-gradient(circle at 50% 47.5%, rgba(255, 214, 150, .55) 0%, rgba(255, 214, 150, .18) 24%, rgba(255, 214, 150, 0) 56%);
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .pendant-telemetry-panel {
+      position: absolute;
+      left: var(--pad);
+      bottom: 12vh;
+      width: min(420px, 40vw);
+      z-index: 15;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .pendant-panel-label {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--night-muted);
+      margin-bottom: 14px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 22px;
+    }
+
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .skill-pct {
+      font-variant-numeric: tabular-nums;
+      color: var(--glow);
+    }
+
+    .skill-track {
+      height: 2px;
+      background: rgba(241, 235, 224, .14);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--glow);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .pendant-copy {
+      position: absolute;
+      right: var(--pad);
+      bottom: 12vh;
+      width: min(380px, 40vw);
+      z-index: 15;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .pendant-kicker {
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--night-muted);
+      margin-bottom: 12px;
+    }
+
+    .pendant-h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(34px, 3.6vw, 52px);
+      line-height: 1.04;
+      margin: 0 0 14px;
+    }
+
+    .pendant-h2 em {
+      font-style: italic;
+    }
+
+    .pendant-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.32;
+      color: var(--glow);
+      margin: 0 0 12px;
+    }
+
+    .pendant-body {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--night-muted);
+      margin: 0 0 20px;
+    }
+
+    .pendant-tap {
+      position: absolute;
+      left: var(--pad);
+      bottom: 24px;
+      z-index: 20;
+      background: rgba(241, 235, 224, .06);
+      border: 1px solid rgba(241, 235, 224, .22);
+      color: var(--night-text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .pendant-tap:hover {
+      border-color: var(--glow);
+    }
+
+    /* ================= SECTION 2: TELEMETRY & SKILLS ================= */
+    .skills-sec {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 96px var(--pad) 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .skills-wrap {
+      margin: auto 0;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .skills-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+      border-top: 1px solid rgba(154, 149, 140, .28);
+      padding-top: 16px;
+    }
+
+    .pillar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(154, 149, 140, .2);
+      font-size: 13px;
+    }
+
+    .pillar-row span:first-child {
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .65;
+    }
+
+    .skills-panel-card {
+      padding: clamp(20px, 2.5vw, 32px);
+      border: 1px solid rgba(154, 149, 140, .3);
+      border-radius: 8px;
+    }
+
+    .skills-sec .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 28px;
+    }
+
+    .skills-sec .skill-track {
+      background: rgba(154, 149, 140, .24);
+    }
+
+    .skills-sec .skill-fill {
+      background: currentColor;
+    }
+
+    .skills-sec .skill-pct {
+      color: inherit;
+      opacity: .72;
+    }
+
+    /* ================= SECTION 3: 15-TILE COLLECTION ARCHIVE ================= */
+    .collection {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 96px var(--pad) 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .col-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(30px, 3.2vw, 46px);
+      line-height: 1;
+      margin: 0 0 6px;
+    }
+
+    .col-sub {
+      font-size: 13px;
+      letter-spacing: .04em;
+      margin: 0;
+      opacity: .72;
+    }
+
+    .col-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tile {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #e4e2dc;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(55%);
+      will-change: transform, opacity;
+    }
+
+    .tile-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tile-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tile-night {
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .tile-meta {
+      position: absolute;
+      inset: 0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .65;
+    }
+
+    .tile-name {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      line-height: 1.25;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+
+    .tile:hover .tile-name,
+    .tile:focus-visible .tile-name {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tile-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 56%;
+      background: linear-gradient(to top, rgba(11, 11, 12, .72), transparent);
+      opacity: 0;
+      transition: opacity .22s ease;
+      pointer-events: none;
+    }
+
+    .tile:hover .tile-scrim,
+    .tile:focus-visible .tile-scrim {
+      opacity: 1;
+    }
+
+    .tile.is-lit:hover .tile-name,
+    .tile.is-lit:focus-visible .tile-name {
+      color: var(--night-text);
+    }
+
+    /* ================= SECTION 3: CONTACT ================= */
+    .contact {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 96px var(--pad) 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-grid {
+      margin: auto 0;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 5vw, 80px);
+      align-items: start;
+    }
+
+    .contact-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      opacity: .68;
+      margin-bottom: 14px;
+    }
+
+    .contact-h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(36px, 4.4vw, 64px);
+      line-height: 1.02;
+      margin: 0 0 18px;
+    }
+
+    .contact-h2 em {
+      font-style: italic;
+    }
+
+    .contact-lead {
+      font-size: 15px;
+      line-height: 1.58;
+      max-width: 440px;
+      opacity: .78;
+      margin: 0 0 28px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid rgba(154, 149, 140, .28);
+      padding-top: 18px;
+      max-width: 440px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(154, 149, 140, .2);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .contact-row span:first-child {
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .65;
+    }
+
+    .contact-row:hover span:last-child {
+      text-decoration: underline;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: clamp(20px, 2.5vw, 32px);
+      border: 1px solid rgba(154, 149, 140, .3);
+      border-radius: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .72;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(154, 149, 140, .42);
+      padding: 8px 0;
+      font-size: 14px;
+      outline: none;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-bottom-color: currentColor;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .form-status {
+      font-size: 12px;
+      min-height: 1.4em;
+      opacity: .85;
+    }
+
+    .contact-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .65;
+      padding-top: 12px;
+    }
+
+    /* ================= TILE DETAIL DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(7, 7, 7, .55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--pad);
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(620px, 100%);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: clamp(22px, 3vw, 36px);
+      border: 1px solid rgba(154, 149, 140, .35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+      position: relative;
+    }
+
+    .drawer.is-dark {
+      background: var(--night);
+      color: var(--night-text);
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .7;
+      margin-bottom: 14px;
+    }
+
+    .drawer-close {
+      background: none;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .drawer-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.08;
+      margin: 0 0 10px;
+    }
+
+    .drawer-sub {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: .78;
+      margin: 0 0 16px;
+    }
+
+    .drawer-body {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: .88;
+      margin: 0 0 20px;
+    }
+
+    .drawer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .drawer-tag {
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(154, 149, 140, .45);
+    }
+
+    /* ================= RESPONSIVE (< 760px) ================= */
+    @media (max-width: 760px) {
+      .nav {
+        grid-template-columns: auto 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-logo {
+        font-size: 24px;
+        justify-self: start;
+      }
+      .nav-loc {
+        display: none;
+      }
+      .hero-copy {
+        top: 22vh;
+      }
+      .hero-toggle-wrap {
+        top: 82px;
+      }
+      .pendant-telemetry-panel {
+        left: var(--pad);
+        right: var(--pad);
+        width: auto;
+        top: 84px;
+        bottom: auto;
+      }
+      .pendant-copy {
+        left: var(--pad);
+        right: var(--pad);
+        width: auto;
+        bottom: 8vh;
+      }
+      .pendant-tap {
+        bottom: 16px;
+      }
+      .collection {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 84px var(--pad) 28px;
+      }
+      .col-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .col-grid {
+        flex: none;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: none;
+      }
+      .tile {
+        aspect-ratio: 1 / 1;
+      }
+      .tile-name {
+        opacity: 1;
+        transform: none;
+        font-size: 11px;
+      }
+      .tile-scrim {
+        opacity: .75;
+      }
+      .contact {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 84px var(--pad) 24px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .skills-sec {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 84px var(--pad) 24px;
+      }
+      .skills-wrap {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .skills-sec .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tile-name, .tile-scrim {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-top">
+      <span>Portfolio · Archive 2026</span>
+      <span>F1 Race Strategy &amp; Data</span>
+    </div>
+    <div class="loader-center" id="loaderCenter">
+      <div class="loader-word" id="loaderWord" aria-label="ELAMKAVI">
+        <span>E</span><span>L</span><span>A</span><span>M</span><span>K</span><span>A</span><span>V</span><span>I</span>
+      </div>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderBar"></div>
+      </div>
+    </div>
+    <div class="loader-foot">
+      <span>Trichy · Race strategy &amp; analytics</span>
+      <span class="loader-pct" id="loaderPct">000</span>
+    </div>
+  </div>
+
+  <!-- FIXED NAV -->
+  <header class="nav" id="nav">
+    <nav class="nav-links" aria-label="Primary">
+      <button class="nav-link is-active" data-nav="0" type="button">Overview</button>
+      <button class="nav-link" data-nav="1" type="button">About</button>
+      <button class="nav-link" data-nav="2" type="button">Skills</button>
+      <button class="nav-link" data-nav="3" type="button">Archive</button>
+      <button class="nav-link" data-nav="4" type="button">Contact</button>
+    </nav>
+    <button class="nav-logo" data-nav="0" type="button" aria-label="Elamkavi S home">ELAMKAVI</button>
+    <div class="nav-right">
+      <span class="nav-loc">TN · IN</span>
+      <a class="nav-icon" href="https://github.com/Elamkavi518" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+      </a>
+      <a class="nav-icon" href="https://linkedin.com/in/elamkavi-s" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a class="nav-icon" href="mailto:elamkavi4@gmail.com" aria-label="Send email to elamkavi4@gmail.com">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      </a>
+      <span class="nav-idx" aria-label="Current section">
+        <span class="nav-dot" id="navDot">1</span>
+        <span id="navCount">01/05</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- VIEWPORT -->
+  <main class="viewport" id="viewport">
+
+    <!-- SECTION 0: DAY / NIGHT HERO -->
+    <section class="section hero is-visible" id="sec-0" aria-label="Hero">
+      <div class="stage-wrap">
+        <div class="stage" id="heroStage">
+          <!-- DAY LAYER (1456x813 architectural sunlight + telemetry sculpture) -->
+          <div class="stage-layer" id="heroDayLayer">
+            <svg viewBox="0 0 1456 813" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Architectural daylight F1 telemetry circuit geometry">
+              <defs>
+                <linearGradient id="sunWash" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f7f5f0"/>
+                  <stop offset="52%" stop-color="#f3f1ec"/>
+                  <stop offset="100%" stop-color="#e7e3da"/>
+                </linearGradient>
+                <linearGradient id="windowShadow" x1="0.1" y1="0" x2="0.85" y2="1">
+                  <stop offset="0%" stop-color="#e4dfd4" stop-opacity="0"/>
+                  <stop offset="35%" stop-color="#ddd7ca" stop-opacity=".55"/>
+                  <stop offset="62%" stop-color="#f8f6f2" stop-opacity=".7"/>
+                  <stop offset="100%" stop-color="#dfd9cd" stop-opacity=".35"/>
+                </linearGradient>
+              </defs>
+              <rect width="1456" height="813" fill="url(#sunWash)"/>
+              <!-- Window-shadow sunlight shafts -->
+              <polygon points="0,0 430,0 910,813 380,813" fill="url(#windowShadow)"/>
+              <polygon points="640,0 980,0 1456,740 1456,813 1130,813" fill="url(#windowShadow)" opacity=".65"/>
+              <!-- Architectural drafting grid -->
+              <g stroke="#161514" stroke-opacity=".06" stroke-width="1" fill="none">
+                <line x1="240" y1="0" x2="240" y2="813"/>
+                <line x1="728" y1="0" x2="728" y2="813"/>
+                <line x1="1216" y1="0" x2="1216" y2="813"/>
+                <line x1="0" y1="406.5" x2="1456" y2="406.5"/>
+                <circle cx="728" cy="545" r="210"/>
+                <circle cx="728" cy="545" r="320" stroke-dasharray="4 8"/>
+              </g>
+              <!-- Plinth & aerodynamic racing circuit contour -->
+              <g transform="translate(0, 62)" fill="none">
+                <ellipse cx="728" cy="610" rx="460" ry="66" fill="#e5e0d5" opacity=".7"/>
+                <path d="M292,556 C292,438 430,382 544,412 C636,436 668,510 742,504 C824,496 860,398 966,396 C1084,394 1172,462 1152,552 C1132,638 978,660 834,638 C712,620 622,648 492,646 C366,644 292,618 292,556 Z"
+                      stroke="#161514" stroke-opacity=".24" stroke-width="1.5"/>
+                <path d="M326,554 C326,458 446,412 544,436 C632,458 666,528 746,522 C832,516 868,426 962,424 C1060,422 1134,478 1118,548 C1102,616 968,634 838,616 C722,600 624,624 500,622 C384,620 326,600 326,554 Z"
+                      stroke="#6d675e" stroke-opacity=".42" stroke-width="1" stroke-dasharray="6 6"/>
+                <!-- Apex & sector nodes -->
+                <circle cx="544" cy="412" r="5" fill="#161514" fill-opacity=".55"/>
+                <circle cx="742" cy="504" r="5" fill="#161514" fill-opacity=".55"/>
+                <circle cx="966" cy="396" r="5" fill="#161514" fill-opacity=".55"/>
+                <circle cx="1152" cy="552" r="5" fill="#161514" fill-opacity=".55"/>
+                <!-- Telemetry delta wave along plinth -->
+                <path d="M160,672 L380,672 L420,642 L470,694 L530,656 L610,672 L860,672 L910,644 L960,686 L1020,664 L1296,672"
+                      stroke="#161514" stroke-opacity=".22" stroke-width="1.25"/>
+              </g>
+            </svg>
+          </div>
+          <!-- NIGHT LAYER (pixel-locked 1456x813, glowing #ffd9a0) -->
+          <div class="stage-layer" id="heroNightLayer" style="opacity:0">
+            <svg viewBox="0 0 1456 813" preserveAspectRatio="xMidYMid slice" alt="">
+              <defs>
+                <radialGradient id="nightGlow" cx="0.5" cy="0.68" r="0.48">
+                  <stop offset="0%" stop-color="#ffd9a0" stop-opacity=".22"/>
+                  <stop offset="55%" stop-color="#ffd9a0" stop-opacity=".05"/>
+                  <stop offset="100%" stop-color="#0b0b0c" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="1456" height="813" fill="#0b0b0c"/>
+              <rect width="1456" height="813" fill="url(#nightGlow)"/>
+              <g stroke="#f1ebe0" stroke-opacity=".06" stroke-width="1" fill="none">
+                <line x1="240" y1="0" x2="240" y2="813"/>
+                <line x1="728" y1="0" x2="728" y2="813"/>
+                <line x1="1216" y1="0" x2="1216" y2="813"/>
+                <line x1="0" y1="406.5" x2="1456" y2="406.5"/>
+                <circle cx="728" cy="545" r="210"/>
+                <circle cx="728" cy="545" r="320" stroke-dasharray="4 8"/>
+              </g>
+              <g transform="translate(0, 62)" fill="none">
+                <ellipse cx="728" cy="610" rx="460" ry="66" fill="#ffd9a0" opacity=".05"/>
+                <path d="M292,556 C292,438 430,382 544,412 C636,436 668,510 742,504 C824,496 860,398 966,396 C1084,394 1172,462 1152,552 C1132,638 978,660 834,638 C712,620 622,648 492,646 C366,644 292,618 292,556 Z"
+                      stroke="#ffd9a0" stroke-opacity=".85" stroke-width="2"/>
+                <path d="M326,554 C326,458 446,412 544,436 C632,458 666,528 746,522 C832,516 868,426 962,424 C1060,422 1134,478 1118,548 C1102,616 968,634 838,616 C722,600 624,624 500,622 C384,620 326,600 326,554 Z"
+                      stroke="#ffd9a0" stroke-opacity=".42" stroke-width="1" stroke-dasharray="6 6"/>
+                <circle cx="544" cy="412" r="5" fill="#ffd9a0"/>
+                <circle cx="742" cy="504" r="5" fill="#ffd9a0"/>
+                <circle cx="966" cy="396" r="5" fill="#ffd9a0"/>
+                <circle cx="1152" cy="552" r="5" fill="#ffd9a0"/>
+                <path d="M160,672 L380,672 L420,642 L470,694 L530,656 L610,672 L860,672 L910,644 L960,686 L1020,664 L1296,672"
+                      stroke="#ffd9a0" stroke-opacity=".55" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO TOGGLE -->
+      <div class="hero-toggle-wrap" id="heroToggleWrap">
+        <div class="switch-wrap">
+          <span class="switch-label" id="heroToggleLabel">Day</span>
+          <button class="switch" id="heroToggleBtn" type="button" aria-pressed="false" aria-label="Switch the hero theme to night">
+            <span class="switch-knob" id="heroToggleKnob"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- HERO COPY -->
+      <div class="hero-copy">
+        <p class="hero-eyebrow" id="heroEyebrow">
+          <span class="hero-role-cycler" id="roleCycler">Aspiring F1 Race Strategist</span>
+        </p>
+        <h1 class="hero-h1" id="heroH1">Elamkavi <em>S.</em></h1>
+        <div class="hero-actions" id="heroActions">
+          <button class="pill pill-solid" id="heroExploreBtn" type="button" data-nav="3">Explore work</button>
+          <button class="pill" id="heroHelloBtn" type="button" data-nav="4">Say hello</button>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <span class="hero-stat"><strong>91/100</strong> Internship Score</span>
+          <span class="hero-stat"><strong>7+</strong> Certifications</span>
+          <span class="hero-stat"><strong>500+</strong> Connections</span>
+        </div>
+      </div>
+
+      <!-- HERO FOOT -->
+      <div class="hero-foot" id="heroFoot">
+        <span>M.A.M College of Engineering &amp; Technology · Trichy, TN</span>
+        <button class="hero-scroll-btn" type="button" data-nav="1">Scroll ↓</button>
+      </div>
+      <div class="section-dim" id="dim-0"></div>
+    </section>
+
+    <!-- SECTION 1: PENDANT / PIT-WALL SPOTLIGHT (ABOUT & 8 SKILLS) -->
+    <section class="section pendant" id="sec-1" aria-label="About and technical skills">
+      <div class="stage-wrap">
+        <div class="stage" id="pendantStage">
+          <!-- OFF LAYER -->
+          <div class="stage-layer">
+            <svg viewBox="0 0 1456 813" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Unlit pit-wall overhead lamp and telemetry rings">
+              <rect width="1456" height="813" fill="#050607"/>
+              <g stroke="#f1ebe0" stroke-opacity=".09" fill="none">
+                <line x1="728" y1="0" x2="728" y2="230" stroke-width="2"/>
+                <path d="M626,340 L674,230 L782,230 L830,340 Z" fill="#0f1114" stroke="#f1ebe0" stroke-opacity=".14" stroke-width="1.5"/>
+                <circle cx="728" cy="396" r="110" stroke-dasharray="3 7"/>
+                <circle cx="728" cy="396" r="195"/>
+                <circle cx="728" cy="396" r="285" stroke-opacity=".05"/>
+              </g>
+            </svg>
+          </div>
+          <!-- ON LAYER (flickers in) -->
+          <div class="stage-layer" id="pendantOnLayer" style="opacity:0">
+            <svg viewBox="0 0 1456 813" preserveAspectRatio="xMidYMid slice" alt="">
+              <defs>
+                <linearGradient id="coneBeam" x1="0.5" y1="0" x2="0.5" y2="1">
+                  <stop offset="0%" stop-color="#ffd9a0" stop-opacity=".42"/>
+                  <stop offset="48%" stop-color="#ffd9a0" stop-opacity=".12"/>
+                  <stop offset="100%" stop-color="#050607" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect width="1456" height="813" fill="#050607"/>
+              <!-- Warm light cone from bulb at (728, 386) -->
+              <polygon points="632,340 824,340 1240,813 216,813" fill="url(#coneBeam)"/>
+              <g fill="none">
+                <line x1="728" y1="0" x2="728" y2="230" stroke="#8f887d" stroke-width="2"/>
+                <!-- Cobalt/matte lamp cone -->
+                <path d="M626,340 L674,230 L782,230 L830,340 Z" fill="#1b2638" stroke="#ffd9a0" stroke-opacity=".45" stroke-width="1.5"/>
+                <ellipse cx="728" cy="340" rx="102" ry="13" fill="#ffd9a0" fill-opacity=".35"/>
+                <!-- Glowing diffuser bulb at 50% / 47.5% -->
+                <circle cx="728" cy="386" r="24" fill="#ffd9a0"/>
+                <!-- Illuminated orbital telemetry rings -->
+                <circle cx="728" cy="396" r="110" stroke="#ffd9a0" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 7"/>
+                <circle cx="728" cy="396" r="195" stroke="#f1ebe0" stroke-opacity=".22" stroke-width="1"/>
+                <circle cx="728" cy="396" r="285" stroke="#ffd9a0" stroke-opacity=".14" stroke-width="1"/>
+                <circle cx="838" cy="396" r="4" fill="#ffd9a0"/>
+                <circle cx="590" cy="258" r="3.5" fill="#ffd9a0"/>
+                <circle cx="892" cy="500" r="3.5" fill="#ffd9a0"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen-blend radial bloom at 50% / 47.5% -->
+      <div class="bloom" id="pendantBloom"></div>
+
+      <!-- Clickable stage trigger -->
+      <div class="pendant-stage-click" id="pendantClickArea" aria-hidden="true"></div>
+
+      <!-- Left experience & education summary -->
+      <div class="pendant-telemetry-panel" id="pendantSkillsPanel">
+        <div class="pendant-panel-label">Experience &amp; Academic Trajectory</div>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.45;">
+          <div style="border-bottom:1px solid rgba(241,235,224,.14);padding-bottom:8px;">
+            <strong style="color:#ffd9a0;font-weight:500;">Workora · Data Analytics Intern</strong>
+            <div style="color:var(--night-muted);font-size:12px;">Jul–Aug 2026 · 155 Hours · Score 91/100 (Grade A)</div>
+          </div>
+          <div style="border-bottom:1px solid rgba(241,235,224,.14);padding-bottom:8px;">
+            <strong style="color:#f1ebe0;font-weight:500;">Login Techbridge · AI &amp; ML Intern</strong>
+            <div style="color:var(--night-muted);font-size:12px;">Dec 2025 – Present · Predictive modeling</div>
+          </div>
+          <div>
+            <strong style="color:#f1ebe0;font-weight:500;">Cytronicx Technologies · Web Dev Intern</strong>
+            <div style="color:var(--night-muted);font-size:12px;">Jul 2025 · Frontend &amp; UI engineering</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-right editorial copy -->
+      <div class="pendant-copy" id="pendantCopy">
+        <div class="pendant-kicker">01 · About &amp; Pit-Wall Craft</div>
+        <h2 class="pendant-h2">Read the lap.<br>It answers.</h2>
+        <p class="pendant-quote">“Every stint leaves a mathematical signature before the flag drops.”</p>
+        <p class="pendant-body">
+          B.Tech IT final-year student at M.A.M College of Engineering &amp; Technology, Trichy — uniting FastF1 telemetry, Python modeling, SQL pipelines, and full-stack web engineering for race strategy and data analytics roles.
+        </p>
+        <button class="pill" type="button" data-nav="2">Inspect skill matrix</button>
+      </div>
+
+      <button class="pendant-tap" id="pendantTapBtn" type="button" aria-pressed="false" aria-label="Switch the lamp on">Tap the lamp</button>
+      <div class="section-dim" id="dim-1"></div>
+    </section>
+
+    <!-- SECTION 2: TELEMETRY & 8 SKILLS -->
+    <section class="section skills-sec" id="sec-2" aria-label="Technical skills and telemetry">
+      <div class="skills-wrap">
+        <div>
+          <div class="contact-kicker">02 · Capabilities &amp; Stack</div>
+          <h2 class="contact-h2">Telemetry precision,<br><em>built to scale.</em></h2>
+          <p class="contact-lead">
+            Quantitative analysis across motorsport stints, relational databases, machine learning pipelines, and modern web applications.
+          </p>
+          <div class="skills-pillars">
+            <div class="pillar-row">
+              <span>Motorsport</span>
+              <span>FastF1 · Pit Window &amp; Overtake Modeling</span>
+            </div>
+            <div class="pillar-row">
+              <span>Analytics</span>
+              <span>Python · Pandas · SQL · Google Analytics</span>
+            </div>
+            <div class="pillar-row">
+              <span>Engineering</span>
+              <span>Next.js · PostgreSQL · Prisma · HubSpot</span>
+            </div>
+          </div>
+        </div>
+        <div class="skills-panel-card">
+          <div class="pendant-panel-label" style="color:inherit;opacity:.68;">Core Proficiency Index</div>
+          <div class="skills-grid" id="skillsGrid"></div>
+        </div>
+      </div>
+      <div class="contact-foot">
+        <span>03 / 05 · Stack Matrix</span>
+        <button class="hero-scroll-btn" type="button" data-nav="3">15-piece archive ↓</button>
+      </div>
+      <div class="section-dim" id="dim-2"></div>
+    </section>
+
+    <!-- SECTION 3: 15-TILE COLLECTION (6 PROJECTS + 3 INTERNSHIPS + 6 CERTIFICATIONS) -->
+    <section class="section collection" id="sec-3" aria-label="Work, internships and certifications">
+      <div class="col-header">
+        <div>
+          <h2 class="col-title">The archive</h2>
+          <p class="col-sub">Fifteen pieces — six projects, three internships, six certifications</p>
+        </div>
+        <div class="switch-wrap">
+          <span class="switch-label" id="colToggleLabel">Lights off</span>
+          <button class="switch" id="colToggleBtn" type="button" aria-pressed="false" aria-label="Turn the collection on">
+            <span class="switch-knob" id="colToggleKnob"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-grid" id="colGrid"></div>
+      <div class="section-dim" id="dim-3"></div>
+    </section>
+
+    <!-- SECTION 4: CONTACT & DIRECT LINKS -->
+    <section class="section contact" id="sec-4" aria-label="Contact">
+      <div class="contact-grid">
+        <div>
+          <div class="contact-kicker">04 · Contact &amp; Opportunities</div>
+          <h2 class="contact-h2">Ready for the<br><em>pit wall &amp; data desk.</em></h2>
+          <p class="contact-lead">
+            Final-year B.Tech Information Technology candidate at M.A.M College of Engineering &amp; Technology, Trichy, Tamil Nadu. Open to full-time roles and graduate programs in Race Strategy, Data Analytics, and Machine Learning.
+          </p>
+          <div class="contact-links">
+            <a class="contact-row" href="mailto:elamkavi4@gmail.com">
+              <span>Email</span>
+              <span>elamkavi4@gmail.com</span>
+            </a>
+            <a class="contact-row" href="https://linkedin.com/in/elamkavi-s" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <span>linkedin.com/in/elamkavi-s</span>
+            </a>
+            <a class="contact-row" href="https://github.com/Elamkavi518" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span>github.com/Elamkavi518</span>
+            </a>
+            <div class="contact-row">
+              <span>Location</span>
+              <span>Trichy, Tamil Nadu · India</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="cName">Your Name</label>
+            <input id="cName" name="name" type="text" required placeholder="e.g. Priya Nair">
+          </div>
+          <div class="field">
+            <label for="cEmail">Email Address</label>
+            <input id="cEmail" name="email" type="email" required placeholder="name@organization.com">
+          </div>
+          <div class="field">
+            <label for="cOrg">Organization / Role</label>
+            <input id="cOrg" name="org" type="text" placeholder="Motorsport Team / Analytics Group">
+          </div>
+          <div class="field">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" name="message" rows="3" required placeholder="Share role details or a telemetry question..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="pill pill-solid" id="contactSubmitBtn" type="submit">Save &amp; prepare email</button>
+            <a class="pill" href="mailto:elamkavi4@gmail.com">Direct mailto</a>
+          </div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="contact-foot">
+        <span>Elamkavi S · Portfolio 2026</span>
+        <span>Data Analytics · FastF1 · Python · Next.js</span>
+      </div>
+      <div class="section-dim" id="dim-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ARCHIVE ITEM DETAIL DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer" id="drawer">
+      <div class="drawer-top">
+        <span id="drawerMeta">01 · Project</span>
+        <button class="drawer-close" id="drawerClose" type="button">Close [Esc]</button>
+      </div>
+      <h3 class="drawer-title" id="drawerTitle"></h3>
+      <p class="drawer-sub" id="drawerSub"></p>
+      <p class="drawer-body" id="drawerBody"></p>
+      <div class="drawer-tags" id="drawerTags"></div>
+      <div id="drawerAction"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ================= EASING FUNCTIONS ================= */
+      const clamp = (v, min = 0, max = 1) => (v < min ? min : v > max ? max : v);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutQuad = t => 1 - (1 - t) * (1 - t);
+      const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const easeOutQuart = t => 1 - Math.pow(1 - t, 4);
+      const easeOutExpo = t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+      const easeInOutSine = t => -(Math.cos(Math.PI * t) - 1) / 2;
+      const easeInOutQuint = t => (t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2);
+
+      function mixRgb(a, b, t) {
+        const r = Math.round(lerp(a[0], b[0], t));
+        const g = Math.round(lerp(a[1], b[1], t));
+        const bl = Math.round(lerp(a[2], b[2], t));
+        return `rgb(${r}, ${g}, ${bl})`;
+      }
+
+      const RGB_PAPER = [243, 241, 236];
+      const RGB_NIGHT = [11, 11, 12];
+      const RGB_INK = [22, 21, 20];
+      const RGB_HERO_DAY = [29, 28, 26];
+      const RGB_NIGHT_TEXT = [241, 235, 224];
+      const RGB_DAY_MUTED = [109, 103, 94];
+      const RGB_NIGHT_MUTED = [143, 136, 125];
+
+      /* ================= DATA ================= */
+      const ROLES = [
+        'Aspiring F1 Race Strategist',
+        'Data Analytics Enthusiast',
+        'B.Tech IT Final Year Student',
+        'Motorsport Performance Analyst'
+      ];
+
+      const SKILLS = [
+        { name: 'Data Analytics', pct: 91 },
+        { name: 'FastF1', pct: 88 },
+        { name: 'HubSpot', pct: 85 },
+        { name: 'Python', pct: 82 },
+        { name: 'Next.js', pct: 80 },
+        { name: 'Google Analytics', pct: 78 },
+        { name: 'SQL', pct: 75 },
+        { name: 'ML', pct: 72 }
+      ];
+
+      // 15 Archive items: 6 Projects + 3 Internships + 6 Certifications
+      const ARCHIVE = [
+        {
+          id: '01', cat: 'Project', name: 'F1 Overtake Prediction System',
+          sub: 'Python · FastF1 · Machine Learning',
+          desc: 'Telemetry-driven overtaking probability engine built on FastF1 lap deltas, DRS detection windows, tyre age differentials, and corner exit speed profiles.',
+          tags: ['Python', 'FastF1', 'ML', 'Scikit-learn'],
+          link: 'https://github.com/Elamkavi518',
+          motif: 'overtake'
+        },
+        {
+          id: '02', cat: 'Project', name: 'F1 Pit Stop Strategy Analysis',
+          sub: 'FastF1 · Pandas · Matplotlib',
+          desc: 'Undercut and overcut simulation analyzing pit-lane time loss, compound degradation curves, and clean-air pace windows across Grand Prix stints.',
+          tags: ['FastF1', 'Pandas', 'Matplotlib', 'Race Strategy'],
+          link: 'https://github.com/Elamkavi518',
+          motif: 'pitstop'
+        },
+        {
+          id: '03', cat: 'Project', name: 'Thangam Gold Marketplace',
+          sub: 'Next.js · Postgres · Prisma',
+          desc: 'Full-stack bullion and jewellery pricing platform featuring live rate indexing, structured Prisma database schemas, and transparent valuation flows.',
+          tags: ['Next.js', 'PostgreSQL', 'Prisma', 'Full Stack'],
+          link: 'https://github.com/Elamkavi518',
+          motif: 'gold'
+        },
+        {
+          id: '04', cat: 'Project', name: 'Automotive Research Platform',
+          sub: 'Next.js · Postgres',
+          desc: 'Structured automotive specification and telemetry comparison platform backed by PostgreSQL queries for side-by-side vehicle performance analysis.',
+          tags: ['Next.js', 'PostgreSQL', 'Data Modeling'],
+          link: 'https://github.com/Elamkavi518',
+          motif: 'auto'
+        },
+        {
+          id: '05', cat: 'Project', name: 'HubSpot CRM Demo',
+          sub: 'HubSpot · Sales Ops',
+          desc: 'End-to-end CRM workflow architecture modeling lifecycle stages, automated lead routing, pipeline attribution, and conversion reporting dashboards.',
+          tags: ['HubSpot', 'Sales Ops', 'CRM Analytics'],
+          link: 'https://linkedin.com/in/elamkavi-s',
+          motif: 'crm'
+        },
+        {
+          id: '06', cat: 'Project', name: 'F1 PitWall AI',
+          sub: 'Python · AI · FastF1',
+          desc: 'AI-assisted race engineering workbench translating live stint telemetry and historical circuit baselines into real-time strategy recommendations.',
+          tags: ['Python', 'AI', 'FastF1', 'Telemetry'],
+          link: 'https://github.com/Elamkavi518',
+          motif: 'pitwall'
+        },
+        {
+          id: '07', cat: 'Experience', name: 'Data Analytics Intern — Workora',
+          sub: 'Jul–Aug 2026 · 155 Hours · Score 91/100 (Grade A)',
+          desc: 'Completed 155 hours of intensive applied analytics — cleaning operational datasets, building executive KPI dashboards, and earning a 91/100 Grade A evaluation.',
+          tags: ['155 Hours', 'Score 91/100', 'Grade A', 'Data Analytics'],
+          motif: 'workora'
+        },
+        {
+          id: '08', cat: 'Experience', name: 'AI & ML Intern — Login Techbridge',
+          sub: 'Dec 2025 – Present',
+          desc: 'Developing supervised machine learning pipelines, feature engineering workflows, and model evaluation benchmarks for real-world predictive tasks.',
+          tags: ['AI & ML', 'Python', 'Model Training', 'Ongoing'],
+          motif: 'ml'
+        },
+        {
+          id: '09', cat: 'Experience', name: 'Web Dev Intern — Cytronicx Technologies',
+          sub: 'Jul 2025',
+          desc: 'Engineered responsive front-end interfaces and modular web components with clean semantic markup, performance discipline, and cross-device QA.',
+          tags: ['Web Development', 'HTML/CSS/JS', 'UI Systems'],
+          motif: 'web'
+        },
+        {
+          id: '10', cat: 'Certification', name: 'Google Analytics',
+          sub: 'Google Skillshop Certified (2026)',
+          desc: 'Verified proficiency in GA4 event instrumentation, funnel conversion measurement, attribution modeling, and acquisition telemetry.',
+          tags: ['Google', 'GA4', 'Analytics'],
+          motif: 'cert-ga'
+        },
+        {
+          id: '11', cat: 'Certification', name: 'HubSpot Digital Marketing',
+          sub: 'HubSpot Academy Certified',
+          desc: 'Certified in inbound campaign architecture, CRM segmentation, lifecycle automation, and quantitative marketing performance measurement.',
+          tags: ['HubSpot', 'Digital Marketing', 'CRM'],
+          motif: 'cert-hs'
+        },
+        {
+          id: '12', cat: 'Certification', name: 'IBM AI Fundamentals',
+          sub: 'IBM SkillsBuild Credential',
+          desc: 'Core grounding in artificial intelligence systems, neural architectures, machine learning workflows, and responsible model deployment.',
+          tags: ['IBM', 'Artificial Intelligence', 'Foundations'],
+          motif: 'cert-ibm1'
+        },
+        {
+          id: '13', cat: 'Certification', name: 'IBM Lifelong Professional',
+          sub: 'IBM SkillsBuild Professional Badge',
+          desc: 'Professional readiness credential covering structured problem solving, agile collaboration, and analytical communication.',
+          tags: ['IBM', 'Professional Skills', 'Leadership'],
+          motif: 'cert-ibm2'
+        },
+        {
+          id: '14', cat: 'Certification', name: 'Workora Data Analytics',
+          sub: 'Certified · Grade A (91/100)',
+          desc: 'Formal certification recognizing 155 hours of verified analytical execution, statistical insight generation, and dashboard storytelling.',
+          tags: ['Workora', 'Grade A', '91/100'],
+          motif: 'cert-wk'
+        },
+        {
+          id: '15', cat: 'Certification', name: 'Cytronicx Web Dev',
+          sub: 'Cytronicx Technologies Certified',
+          desc: 'Verified completion of structured web engineering training covering modern front-end architecture and responsive UI delivery.',
+          tags: ['Cytronicx', 'Web Engineering', 'Frontend'],
+          motif: 'cert-cy'
+        }
+      ];
+
+      // Exact scattered collection toggle order (1-indexed)
+      const COLLECTION_ORDER = [1, 7, 13, 4, 10, 2, 8, 14, 5, 11, 3, 9, 15, 6, 12];
+
+      /* ================= GENERATE BESPOKE TILE ARTWORK (DAY & NIGHT) ================= */
+      function buildTileSvg(motif, isNight) {
+        const bg = isNight ? '#141417' : '#e4e2dc';
+        const stroke = isNight ? '#ffd9a0' : '#161514';
+        const muted = isNight ? '#8f887d' : '#6d675e';
+        const glowOp = isNight ? '.85' : '.68';
+
+        const shapes = {
+          overtake: `
+            <path d="M40,190 C110,190 130,90 210,90 C280,90 310,150 365,120" stroke="${stroke}" stroke-width="2" stroke-opacity="${glowOp}" fill="none"/>
+            <path d="M40,210 C120,210 155,145 235,145 C295,145 325,110 365,92" stroke="${muted}" stroke-width="1.2" stroke-dasharray="5 5" fill="none"/>
+            <circle cx="210" cy="90" r="5" fill="${stroke}"/>
+            <circle cx="365" cy="92" r="4" fill="${stroke}"/>`,
+          pitstop: `
+            <line x1="44" y1="205" x2="356" y2="205" stroke="${muted}" stroke-width="1" stroke-opacity=".45"/>
+            <path d="M44,180 L132,124 L152,188 L260,114 L278,186 L356,98" stroke="${stroke}" stroke-width="2" stroke-opacity="${glowOp}" fill="none"/>
+            <rect x="134" y="106" width="16" height="16" stroke="${stroke}" fill="none" stroke-width="1.2"/>
+            <rect x="262" y="96" width="16" height="16" stroke="${stroke}" fill="none" stroke-width="1.2"/>`,
+          gold: `
+            <polygon points="200,56 286,112 286,184 200,234 114,184 114,112" stroke="${stroke}" stroke-width="1.6" stroke-opacity="${glowOp}" fill="none"/>
+            <polygon points="200,86 254,122 254,174 200,206 146,174 146,122" stroke="${muted}" stroke-width="1" fill="none"/>
+            <line x1="200" y1="56" x2="200" y2="234" stroke="${stroke}" stroke-opacity=".35" stroke-width="1"/>`,
+          auto: `
+            <path d="M48,182 C88,128 156,104 242,108 C306,112 342,146 362,182 Z" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${glowOp}" fill="none"/>
+            <circle cx="122" cy="182" r="22" stroke="${stroke}" stroke-width="1.6" fill="${bg}"/>
+            <circle cx="294" cy="182" r="22" stroke="${stroke}" stroke-width="1.6" fill="${bg}"/>`,
+          crm: `
+            <circle cx="105" cy="100" r="18" stroke="${stroke}" stroke-width="1.6" fill="none"/>
+            <circle cx="200" cy="150" r="24" stroke="${stroke}" stroke-width="1.8" fill="none"/>
+            <circle cx="298" cy="108" r="16" stroke="${muted}" stroke-width="1.4" fill="none"/>
+            <line x1="121" y1="109" x2="178" y2="139" stroke="${stroke}" stroke-opacity=".6" stroke-width="1.2"/>
+            <line x1="222" y1="139" x2="283" y2="114" stroke="${stroke}" stroke-opacity=".6" stroke-width="1.2"/>`,
+          pitwall: `
+            <rect x="64" y="72" width="272" height="136" rx="4" stroke="${muted}" stroke-opacity=".45" stroke-width="1.2" fill="none"/>
+            <path d="M84,166 L128,132 L166,148 L216,96 L258,138 L314,104" stroke="${stroke}" stroke-width="2" stroke-opacity="${glowOp}" fill="none"/>
+            <circle cx="216" cy="96" r="5" fill="${stroke}"/>`,
+          workora: `
+            <circle cx="200" cy="140" r="64" stroke="${muted}" stroke-opacity=".3" stroke-width="6" fill="none"/>
+            <circle cx="200" cy="140" r="64" stroke="${stroke}" stroke-width="6" stroke-dasharray="365 402" stroke-linecap="round" transform="rotate(-90 200 140)" fill="none"/>
+            <text x="200" y="148" text-anchor="middle" fill="${stroke}" font-family="Georgia, serif" font-size="28">91%</text>`,
+          ml: `
+            <g stroke="${stroke}" stroke-opacity=".5" stroke-width="1.1">
+              <line x1="104" y1="92" x2="200" y2="140"/><line x1="104" y1="188" x2="200" y2="140"/>
+              <line x1="200" y1="92" x2="296" y2="140"/><line x1="200" y1="188" x2="296" y2="140"/>
+              <line x1="104" y1="92" x2="200" y2="92"/><line x1="104" y1="188" x2="200" y2="188"/>
+            </g>
+            <circle cx="104" cy="92" r="7" fill="${stroke}"/><circle cx="104" cy="188" r="7" fill="${stroke}"/>
+            <circle cx="200" cy="92" r="7" fill="${muted}"/><circle cx="200" cy="140" r="9" fill="${stroke}"/>
+            <circle cx="200" cy="188" r="7" fill="${muted}"/><circle cx="296" cy="140" r="8" fill="${stroke}"/>`,
+          web: `
+            <rect x="76" y="76" width="248" height="128" rx="4" stroke="${stroke}" stroke-width="1.5" stroke-opacity="${glowOp}" fill="none"/>
+            <line x1="76" y1="104" x2="324" y2="104" stroke="${muted}" stroke-opacity=".45"/>
+            <rect x="96" y="122" width="90" height="62" stroke="${stroke}" stroke-opacity=".55" fill="none"/>
+            <rect x="200" y="122" width="104" height="26" stroke="${muted}" stroke-opacity=".55" fill="none"/>
+            <rect x="200" y="158" width="104" height="26" stroke="${muted}" stroke-opacity=".55" fill="none"/>`,
+          'cert-ga': `
+            <rect x="118" y="158" width="26" height="44" rx="13" stroke="${stroke}" stroke-width="1.8" fill="none"/>
+            <rect x="184" y="114" width="26" height="88" rx="13" stroke="${stroke}" stroke-width="1.8" fill="none"/>
+            <rect x="250" y="74" width="26" height="128" rx="13" stroke="${stroke}" stroke-width="2" fill="none"/>`,
+          'cert-hs': `
+            <circle cx="200" cy="140" r="34" stroke="${stroke}" stroke-width="1.8" fill="none"/>
+            <circle cx="268" cy="100" r="14" stroke="${stroke}" stroke-width="1.6" fill="none"/>
+            <circle cx="132" cy="180" r="14" stroke="${muted}" stroke-width="1.6" fill="none"/>
+            <line x1="229" y1="123" x2="256" y2="107" stroke="${stroke}" stroke-width="1.6"/>
+            <line x1="171" y1="157" x2="144" y2="173" stroke="${muted}" stroke-width="1.6"/>`,
+          'cert-ibm1': `
+            <polygon points="200,66 266,140 200,214 134,140" stroke="${stroke}" stroke-width="1.8" fill="none"/>
+            <circle cx="200" cy="140" r="24" stroke="${stroke}" stroke-width="1.5" fill="none"/>
+            <line x1="92" y1="140" x2="308" y2="140" stroke="${muted}" stroke-opacity=".45"/>`,
+          'cert-ibm2': `
+            <circle cx="200" cy="140" r="66" stroke="${muted}" stroke-dasharray="4 6" fill="none"/>
+            <circle cx="200" cy="140" r="42" stroke="${stroke}" stroke-width="1.8" fill="none"/>
+            <path d="M184,140 L196,152 L220,126" stroke="${stroke}" stroke-width="2.2" fill="none"/>`,
+          'cert-wk': `
+            <rect x="108" y="82" width="184" height="116" stroke="${stroke}" stroke-width="1.6" fill="none"/>
+            <line x1="132" y1="120" x2="268" y2="120" stroke="${stroke}" stroke-width="1.6"/>
+            <line x1="132" y1="146" x2="232" y2="146" stroke="${muted}" stroke-width="1.4"/>
+            <circle cx="256" cy="168" r="14" stroke="${stroke}" stroke-width="1.6" fill="${bg}"/>`,
+          'cert-cy': `
+            <path d="M138,104 L96,140 L138,176" stroke="${stroke}" stroke-width="2" fill="none"/>
+            <path d="M262,104 L304,140 L262,176" stroke="${stroke}" stroke-width="2" fill="none"/>
+            <line x1="216" y1="92" x2="184" y2="188" stroke="${muted}" stroke-width="1.8"/>`
+        };
+
+        return `<svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" ${isNight ? 'alt=""' : ''}>
+          <rect width="400" height="280" fill="${bg}"/>
+          <g stroke="${muted}" stroke-opacity=".12" stroke-width="1">
+            <line x1="0" y1="140" x2="400" y2="140"/>
+            <line x1="200" y1="0" x2="200" y2="280"/>
+          </g>
+          ${shapes[motif] || shapes.overtake}
+        </svg>`;
+      }
+
+      /* ================= POPULATE DOM ================= */
+      const skillsGrid = document.getElementById('skillsGrid');
+      const skillFillEls = [];
+      SKILLS.forEach(sk => {
+        const el = document.createElement('div');
+        el.className = 'skill-item';
+        el.innerHTML = `
+          <div class="skill-head">
+            <span>${sk.name}</span>
+            <span class="skill-pct">${sk.pct}%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill"></div></div>
+        `;
+        skillsGrid.appendChild(el);
+        skillFillEls.push({ el: el.querySelector('.skill-fill'), target: sk.pct / 100 });
+      });
+
+      const colGrid = document.getElementById('colGrid');
+      const tiles = [];
+      ARCHIVE.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile';
+        btn.setAttribute('aria-label', `${item.name} — ${item.cat}`);
+        btn.innerHTML = `
+          <div class="tile-layer tile-day">${buildTileSvg(item.motif, false)}</div>
+          <div class="tile-layer tile-night">${buildTileSvg(item.motif, true)}</div>
+          <div class="tile-scrim"></div>
+          <div class="tile-meta">
+            <div class="tile-top">
+              <span>${item.id}</span>
+              <span>${item.cat}</span>
+            </div>
+            <div class="tile-name">${item.name}</div>
+          </div>
+        `;
+        btn.addEventListener('click', () => openDrawer(item));
+        colGrid.appendChild(btn);
+        tiles.push({
+          btn,
+          nightLayer: btn.querySelector('.tile-night'),
+          topMeta: btn.querySelector('.tile-top'),
+          col: idx % 5,
+          row: Math.floor(idx / 5)
+        });
+      });
+
+      /* ================= REFERENCES ================= */
+      const loaderEl = document.getElementById('loader');
+      const loaderCenter = document.getElementById('loaderCenter');
+      const loaderSpans = Array.from(document.querySelectorAll('#loaderWord span'));
+      const loaderBar = document.getElementById('loaderBar');
+      const loaderPct = document.getElementById('loaderPct');
+
+      const navEl = document.getElementById('nav');
+      const navBtns = Array.from(document.querySelectorAll('.nav-link'));
+      const navDot = document.getElementById('navDot');
+      const navCount = document.getElementById('navCount');
+
+      const sections = [
+        document.getElementById('sec-0'),
+        document.getElementById('sec-1'),
+        document.getElementById('sec-2'),
+        document.getElementById('sec-3'),
+        document.getElementById('sec-4')
+      ];
+      const dims = [
+        document.getElementById('dim-0'),
+        document.getElementById('dim-1'),
+        document.getElementById('dim-2'),
+        document.getElementById('dim-3'),
+        document.getElementById('dim-4')
+      ];
+
+      const heroStage = document.getElementById('heroStage');
+      const heroNightLayer = document.getElementById('heroNightLayer');
+      const heroEyebrow = document.getElementById('heroEyebrow');
+      const heroH1 = document.getElementById('heroH1');
+      const heroActions = document.getElementById('heroActions');
+      const heroStats = document.getElementById('heroStats');
+      const heroToggleWrap = document.getElementById('heroToggleWrap');
+      const heroFoot = document.getElementById('heroFoot');
+      const heroToggleBtn = document.getElementById('heroToggleBtn');
+      const heroToggleKnob = document.getElementById('heroToggleKnob');
+      const heroToggleLabel = document.getElementById('heroToggleLabel');
+      const heroExploreBtn = document.getElementById('heroExploreBtn');
+      const heroHelloBtn = document.getElementById('heroHelloBtn');
+      const roleCyclerEl = document.getElementById('roleCycler');
+
+      const pendantOnLayer = document.getElementById('pendantOnLayer');
+      const pendantBloom = document.getElementById('pendantBloom');
+      const pendantCopy = document.getElementById('pendantCopy');
+      const pendantSkillsPanel = document.getElementById('pendantSkillsPanel');
+      const pendantTapBtn = document.getElementById('pendantTapBtn');
+      const pendantClickArea = document.getElementById('pendantClickArea');
+
+      const skillsSec = sections[2];
+      const colSec = sections[3];
+      const colToggleBtn = document.getElementById('colToggleBtn');
+      const colToggleKnob = document.getElementById('colToggleKnob');
+      const colToggleLabel = document.getElementById('colToggleLabel');
+
+      const contactSec = sections[4];
+
+      /* ================= STATE ================= */
+      const startTime = performance.now();
+      let loaderDone = reducedMotion;
+
+      // Section navigation state
+      let activeSec = 0;
+      let prevSec = 0;
+      let secAnim = null; // { from, to, dir, start, dur }
+      let navLockUntil = 0;
+
+      // Hero day/night state
+      let heroTarget = 0; // 0 = day, 1 = night
+      let heroVal = 0;
+      let heroAnim = null; // { from, to, start, dur }
+
+      // Role cycler state
+      let roleIdx = 0;
+      let lastRoleSwitch = startTime;
+
+      // Pendant state
+      let pendantArrivedAt = null;
+      let pendantAutoFired = false;
+      let pendantIsOn = false;
+      let pendantSwitchStart = null;
+      let pendantOffAnim = null; // { from, start, dur }
+      let pendantOpacity = 0;
+
+      // Skills entrance state
+      let skillsArrivedAt = null;
+      let skillsEntered = false;
+
+      // Collection entrance & toggle state
+      let colArrivedAt = null;
+      let colEntered = false;
+      let colTarget = 0; // 0 = lights off, 1 = lights on
+      let colVal = 0;
+      let colAnim = null; // { from, to, start, dur }
+
+      /* ================= SECTION HANDOVER ================= */
+      function getSectionDarkness(secIdx) {
+        if (secIdx === 0) return heroVal;
+        if (secIdx === 1) return 1;
+        if (secIdx === 2) return heroVal;
+        if (secIdx === 3) return colVal;
+        return heroVal;
+      }
+
+      function goToSection(next) {
+        next = clamp(next, 0, 4);
+        const now = performance.now();
+        if (next === activeSec) return;
+        if (!reducedMotion && now < navLockUntil) return;
+
+        closeDrawer();
+        prevSec = activeSec;
+        activeSec = next;
+        navLockUntil = now + 1250;
+
+        navBtns.forEach((b, i) => b.classList.toggle('is-active', i === activeSec));
+        navDot.textContent = String(activeSec + 1);
+        navCount.textContent = `0${activeSec + 1}/05`;
+
+        if (activeSec === 1 && !pendantIsOn && !pendantAutoFired) {
+          pendantArrivedAt = now;
+        }
+        if (activeSec === 2 && !skillsEntered) {
+          skillsArrivedAt = now;
+        }
+        if (activeSec === 3 && !colEntered) {
+          colArrivedAt = now;
+        }
+
+        if (reducedMotion) {
+          sections.forEach((s, i) => {
+            s.classList.toggle('is-visible', i === activeSec);
+            s.style.transform = 'translateY(0%)';
+            s.style.zIndex = i === activeSec ? 10 : 1;
+            dims[i].style.opacity = 0;
+          });
+          if (activeSec === 1 && !pendantIsOn) triggerPendantOn(now);
+          if (activeSec === 2) {
+            skillsEntered = true;
+            skillFillEls.forEach(s => { s.el.style.transform = `scaleX(${s.target})`; });
+          }
+          if (activeSec === 3) colEntered = true;
+          return;
+        }
+
+        secAnim = {
+          from: prevSec,
+          to: activeSec,
+          dir: activeSec > prevSec ? 1 : -1,
+          start: now,
+          dur: 1200
+        };
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.addEventListener('click', () => goToSection(Number(el.dataset.nav)));
+      });
+
+      /* ================= INPUT: WHEEL / KEYS / SWIPE ================= */
+      function canScrollInside(el, deltaY) {
+        if (window.innerWidth > 760) return false;
+        const style = getComputedStyle(el);
+        if (style.overflowY !== 'auto' && style.overflowY !== 'scroll') return false;
+        if (deltaY > 0) return el.scrollTop + el.clientHeight < el.scrollHeight - 2;
+        if (deltaY < 0) return el.scrollTop > 2;
+        return false;
+      }
+
+      window.addEventListener('wheel', e => {
+        if (isDrawerOpen()) return;
+        if (!loaderDone) return;
+        if (Math.abs(e.deltaY) < 8) return;
+        if (canScrollInside(sections[activeSec], e.deltaY)) return;
+        e.preventDefault();
+        goToSection(activeSec + (e.deltaY > 0 ? 1 : -1));
+      }, { passive: false });
+
+      window.addEventListener('keydown', e => {
+        if (isDrawerOpen()) {
+          if (e.key === 'Escape') closeDrawer();
+          return;
+        }
+        if (!loaderDone) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          goToSection(activeSec + 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSection(activeSec - 1);
+        }
+      });
+
+      let touchStartY = null;
+      window.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchend', e => {
+        if (touchStartY === null || isDrawerOpen() || !loaderDone) return;
+        const dy = touchStartY - e.changedTouches[0].clientY;
+        touchStartY = null;
+        if (Math.abs(dy) < 50) return;
+        if (canScrollInside(sections[activeSec], dy)) return;
+        goToSection(activeSec + (dy > 0 ? 1 : -1));
+      }, { passive: true });
+
+      /* ================= TOGGLES ================= */
+      heroToggleBtn.addEventListener('click', () => {
+        heroTarget = heroTarget === 0 ? 1 : 0;
+        heroToggleBtn.setAttribute('aria-pressed', String(heroTarget === 1));
+        heroToggleBtn.setAttribute('aria-label', heroTarget === 1 ? 'Switch the hero theme to day' : 'Switch the hero theme to night');
+        heroToggleLabel.textContent = heroTarget === 1 ? 'Night' : 'Day';
+        if (reducedMotion) {
+          heroVal = heroTarget;
+          heroAnim = null;
+        } else {
+          heroAnim = { from: heroVal, to: heroTarget, start: performance.now(), dur: 1250 };
+        }
+      });
+
+      function triggerPendantOn(now) {
+        pendantIsOn = true;
+        pendantAutoFired = true;
+        pendantOffAnim = null;
+        pendantSwitchStart = now;
+        pendantTapBtn.setAttribute('aria-pressed', 'true');
+        pendantTapBtn.setAttribute('aria-label', 'Switch the lamp off');
+        pendantTapBtn.textContent = 'Dim the lamp';
+      }
+
+      function triggerPendantOff(now) {
+        pendantIsOn = false;
+        pendantSwitchStart = null;
+        pendantTapBtn.setAttribute('aria-pressed', 'false');
+        pendantTapBtn.setAttribute('aria-label', 'Switch the lamp on');
+        pendantTapBtn.textContent = 'Tap the lamp';
+        if (reducedMotion) {
+          pendantOpacity = 0;
+          pendantOffAnim = null;
+        } else {
+          pendantOffAnim = { from: pendantOpacity, start: now, dur: 400 };
+        }
+      }
+
+      function togglePendant() {
+        const now = performance.now();
+        if (pendantIsOn) triggerPendantOff(now);
+        else triggerPendantOn(now);
+      }
+
+      pendantTapBtn.addEventListener('click', togglePendant);
+      pendantClickArea.addEventListener('click', togglePendant);
+
+      colToggleBtn.addEventListener('click', () => {
+        colTarget = colTarget === 0 ? 1 : 0;
+        colToggleBtn.setAttribute('aria-pressed', String(colTarget === 1));
+        colToggleBtn.setAttribute('aria-label', colTarget === 1 ? 'Turn the collection off' : 'Turn the collection on');
+        colToggleLabel.textContent = colTarget === 1 ? 'Lights on' : 'Lights off';
+        tiles.forEach(t => t.btn.classList.toggle('is-lit', colTarget === 1));
+        if (reducedMotion) {
+          colVal = colTarget;
+          colAnim = null;
+        } else {
+          colAnim = { from: colVal, to: colTarget, start: performance.now(), dur: 1100 };
+        }
+      });
+
+      /* ================= DRAWER ================= */
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const drawerEl = document.getElementById('drawer');
+      const drawerClose = document.getElementById('drawerClose');
+      const drawerMeta = document.getElementById('drawerMeta');
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerSub = document.getElementById('drawerSub');
+      const drawerBody = document.getElementById('drawerBody');
+      const drawerTags = document.getElementById('drawerTags');
+      const drawerAction = document.getElementById('drawerAction');
+
+      function isDrawerOpen() {
+        return drawerBackdrop.classList.contains('is-open');
+      }
+
+      function openDrawer(item) {
+        drawerEl.classList.toggle('is-dark', colVal > 0.5);
+        drawerMeta.textContent = `${item.id} · ${item.cat}`;
+        drawerTitle.textContent = item.name;
+        drawerSub.textContent = item.sub;
+        drawerBody.textContent = item.desc;
+        drawerTags.innerHTML = item.tags.map(t => `<span class="drawer-tag">${t}</span>`).join('');
+        drawerAction.innerHTML = item.link
+          ? `<a class="pill" href="${item.link}" target="_blank" rel="noopener noreferrer">Open reference ↗</a>`
+          : '';
+        drawerBackdrop.classList.add('is-open');
+        drawerClose.focus();
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('is-open');
+      }
+
+      drawerClose.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', e => {
+        if (e.target === drawerBackdrop) closeDrawer();
+      });
+
+      /* ================= CONTACT FORM (LOCAL SAVE + MAILTO FALLBACK) ================= */
+      const contactForm = document.getElementById('contactForm');
+      const formStatus = document.getElementById('formStatus');
+      contactForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const org = document.getElementById('cOrg').value.trim();
+        const message = document.getElementById('cMsg').value.trim();
+        if (!name || !email || !message) {
+          formStatus.textContent = 'Please enter your name, email, and message.';
+          return;
+        }
+        const entry = { name, email, org, message, ts: new Date().toISOString() };
+        try {
+          const list = JSON.parse(localStorage.getItem('elamkavi_portfolio_inquiries') || '[]');
+          list.push(entry);
+          localStorage.setItem('elamkavi_portfolio_inquiries', JSON.stringify(list));
+        } catch (_) {}
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}${org ? ' (' + org + ')' : ''}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nOrganization: ${org || 'N/A'}\n\n${message}`);
+        formStatus.textContent = 'Saved locally in browser storage — opening email draft.';
+        window.location.href = `mailto:elamkavi4@gmail.com?subject=${subject}&body=${body}`;
+        contactForm.reset();
+      });
+
+      /* ================= SINGLE REQUESTANIMATIONFRAME LOOP ================= */
+      function pendantFlickerValue(f) {
+        if (f <= 0.12) return lerp(0, 0.9, f / 0.12);
+        if (f <= 0.20) return lerp(0.9, 0.15, (f - 0.12) / 0.08);
+        if (f <= 0.30) return lerp(0.15, 0.95, (f - 0.20) / 0.10);
+        if (f <= 0.36) return lerp(0.95, 0.55, (f - 0.30) / 0.06);
+        return 0.85 + 0.15 * easeOutCubic((f - 0.36) / 0.64);
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function frame(now) {
+        const elapsed = (now - startTime) / 1000;
+
+        /* 1. LOADER (0.25s - 3.15s) */
+        if (!loaderDone) {
+          const p = clamp((elapsed - 0.25) / 1.80, 0, 1);
+          const barEase = easeInOutCubic(p);
+          loaderBar.style.transform = `scaleX(${barEase})`;
+          loaderPct.textContent = String(Math.round(barEase * 100)).padStart(3, '0');
+
+          const n = loaderSpans.length;
+          const step = (1 - 0.18) / (n - 1);
+          for (let i = 0; i < n; i++) {
+            const lp = clamp((p - i * step) / 0.18, 0, 1);
+            const le = easeOutQuad(lp);
+            loaderSpans[i].style.opacity = le;
+            loaderSpans[i].style.transform = `translateY(${(1 - le) * 0.25}em)`;
+          }
+
+          if (elapsed >= 2.20) {
+            const outP = clamp((elapsed - 2.20) / 0.95, 0, 1);
+            const outE = easeOutExpo(outP);
+            loaderEl.style.transform = `translateY(${-outE * 100}%)`;
+            loaderCenter.style.transform = `translateY(${-outE * 18}vh)`;
+            loaderCenter.style.opacity = clamp(1 - outP * 2, 0, 1);
+          }
+
+          if (elapsed >= 3.15) {
+            loaderDone = true;
+            loaderEl.style.visibility = 'hidden';
+            loaderEl.style.pointerEvents = 'none';
+          }
+        } else if (reducedMotion) {
+          loaderEl.style.visibility = 'hidden';
+          loaderEl.style.pointerEvents = 'none';
+        }
+
+        /* 2. HERO ENTRANCE (2.50s - 4.05s) */
+        if (reducedMotion) {
+          heroStage.style.transform = 'translate(-50%, -50%)';
+          heroEyebrow.style.opacity = 1;
+          heroH1.style.opacity = 1;
+          heroActions.style.opacity = 1;
+          heroStats.style.opacity = 1;
+          heroToggleWrap.style.opacity = 1;
+          heroFoot.style.opacity = 1;
+        } else {
+          const stageP = clamp((elapsed - 2.50) / 1.35, 0, 1);
+          const stageE = easeOutQuart(stageP);
+          const panX = -34 * (1 - stageE);
+          const sc = 1 + 0.35 * (1 - stageE);
+          heroStage.style.transform = `translate(-50%, -50%) translateX(${panX}vw) scale(${sc})`;
+
+          const copyP = clamp((elapsed - 3.05) / 1.00, 0, 1);
+          const items = [heroEyebrow, heroH1, heroActions, heroStats, heroToggleWrap];
+          items.forEach((el, idx) => {
+            const ip = clamp((copyP - idx * 0.12) / 0.52, 0, 1);
+            const ie = easeOutQuart(ip);
+            el.style.opacity = ie;
+            el.style.transform = `translateY(${(1 - ie) * 22}px)`;
+          });
+          const footP = clamp((copyP - 0.48) / 0.52, 0, 1);
+          const footE = easeOutQuart(footP);
+          heroFoot.style.opacity = footE;
+          heroFoot.style.transform = `translateY(${(1 - footE) * 14}px)`;
+        }
+
+        /* Subtle role cycler after entrance */
+        if (!reducedMotion && now - lastRoleSwitch > 3200 && elapsed > 4.2) {
+          lastRoleSwitch = now;
+          roleIdx = (roleIdx + 1) % ROLES.length;
+          roleCyclerEl.textContent = ROLES[roleIdx];
+        }
+
+        /* 3. HERO DAY/NIGHT TOGGLE (1.25s easeInOutSine) */
+        if (heroAnim) {
+          const p = clamp((now - heroAnim.start) / heroAnim.dur, 0, 1);
+          heroVal = lerp(heroAnim.from, heroAnim.to, easeInOutSine(p));
+          if (p >= 1) heroAnim = null;
+        }
+        heroNightLayer.style.opacity = heroVal;
+        sections[0].style.backgroundColor = mixRgb(RGB_PAPER, RGB_NIGHT, heroVal);
+        sections[0].style.color = mixRgb(RGB_HERO_DAY, RGB_NIGHT_TEXT, heroVal);
+        heroToggleKnob.style.transform = `translateX(${heroVal * 24}px)`;
+        heroToggleBtn.style.backgroundColor = `rgba(${Math.round(lerp(22, 255, heroVal))}, ${Math.round(lerp(21, 217, heroVal))}, ${Math.round(lerp(20, 160, heroVal))}, ${lerp(0.14, 0.28, heroVal).toFixed(3)})`;
+        heroExploreBtn.style.backgroundColor = mixRgb(RGB_INK, RGB_NIGHT_TEXT, heroVal);
+        heroExploreBtn.style.borderColor = mixRgb(RGB_INK, RGB_NIGHT_TEXT, heroVal);
+        heroExploreBtn.style.color = mixRgb(RGB_PAPER, RGB_NIGHT, heroVal);
+        heroFoot.style.color = mixRgb(RGB_DAY_MUTED, RGB_NIGHT_MUTED, heroVal);
+
+        // Skills & Contact sections harmonize with Day/Night preference
+        skillsSec.style.backgroundColor = mixRgb(RGB_PAPER, RGB_NIGHT, heroVal);
+        skillsSec.style.color = mixRgb(RGB_INK, RGB_NIGHT_TEXT, heroVal);
+        contactSec.style.backgroundColor = mixRgb(RGB_PAPER, RGB_NIGHT, heroVal);
+        contactSec.style.color = mixRgb(RGB_INK, RGB_NIGHT_TEXT, heroVal);
+        const submitBtn = document.getElementById('contactSubmitBtn');
+        submitBtn.style.backgroundColor = mixRgb(RGB_INK, RGB_NIGHT_TEXT, heroVal);
+        submitBtn.style.borderColor = mixRgb(RGB_INK, RGB_NIGHT_TEXT, heroVal);
+        submitBtn.style.color = mixRgb(RGB_PAPER, RGB_NIGHT, heroVal);
+
+        /* 4. PENDANT / SPOTLIGHT SECTION */
+        if (activeSec === 1 && !pendantAutoFired && pendantArrivedAt !== null && now - pendantArrivedAt >= 900) {
+          triggerPendantOn(now);
+        }
+
+        if (pendantIsOn && pendantSwitchStart !== null) {
+          const sElapsed = (now - pendantSwitchStart) / 1000;
+          if (reducedMotion) {
+            pendantOpacity = 1;
+            pendantCopy.style.opacity = 1;
+            pendantCopy.style.transform = 'translateY(0)';
+            pendantSkillsPanel.style.opacity = 1;
+            pendantSkillsPanel.style.transform = 'translateY(0)';
+          } else {
+            const fp = clamp(sElapsed / 0.90, 0, 1);
+            pendantOpacity = fp < 1 ? pendantFlickerValue(fp) : 1;
+
+            const cp = clamp((sElapsed - 0.50) / 0.70, 0, 1);
+            const ce = easeOutQuart(cp);
+            pendantCopy.style.opacity = ce;
+            pendantCopy.style.transform = `translateY(${(1 - ce) * 18}px)`;
+            pendantSkillsPanel.style.opacity = ce;
+            pendantSkillsPanel.style.transform = `translateY(${(1 - ce) * 18}px)`;
+          }
+        } else if (pendantOffAnim) {
+          const op = clamp((now - pendantOffAnim.start) / pendantOffAnim.dur, 0, 1);
+          pendantOpacity = lerp(pendantOffAnim.from, 0, easeOutQuad(op));
+          if (op >= 1) pendantOffAnim = null;
+        }
+        pendantOnLayer.style.opacity = pendantOpacity;
+        pendantBloom.style.opacity = pendantOpacity;
+
+        /* 4b. SKILLS BAR ENTRANCE (SECTION 2) */
+        if (activeSec === 2 && !skillsEntered && skillsArrivedAt !== null) {
+          const skElapsed = (now - skillsArrivedAt) / 1000;
+          if (reducedMotion) {
+            skillFillEls.forEach(s => { s.el.style.transform = `scaleX(${s.target})`; });
+            skillsEntered = true;
+          } else if (skElapsed >= 0.35) {
+            const skP = clamp((skElapsed - 0.35) / 1.10, 0, 1);
+            skillFillEls.forEach((s, idx) => {
+              const sp = clamp((skP - idx * 0.06) / 0.52, 0, 1);
+              s.el.style.transform = `scaleX(${s.target * easeOutQuart(sp)})`;
+            });
+            if (skP >= 1) skillsEntered = true;
+          }
+        }
+
+        /* 5. COLLECTION ENTRANCE & TOGGLE (SECTION 3) */
+        if (activeSec === 3 && !colEntered && colArrivedAt !== null) {
+          const cElapsed = (now - colArrivedAt) / 1000;
+          if (reducedMotion) {
+            tiles.forEach(t => {
+              t.btn.style.opacity = 1;
+              t.btn.style.transform = 'translateY(0%)';
+            });
+            colEntered = true;
+          } else if (cElapsed >= 0.60) {
+            const runP = clamp((cElapsed - 0.60) / 1.20, 0, 1);
+            tiles.forEach(t => {
+              const delay = t.col * 0.11 + t.row * 0.06;
+              const tp = clamp((runP - delay) / 0.44, 0, 1);
+              const te = easeOutQuart(tp);
+              t.btn.style.opacity = te;
+              t.btn.style.transform = `translateY(${(1 - te) * 55}%)`;
+            });
+            if (runP >= 1) colEntered = true;
+          }
+        }
+
+        if (colAnim) {
+          const rawP = clamp((now - colAnim.start) / colAnim.dur, 0, 1);
+          colVal = lerp(colAnim.from, colAnim.to, easeInOutSine(rawP));
+
+          // Toggle knob slides in first third
+          const knobP = clamp(rawP / (1 / 3), 0, 1);
+          const knobV = lerp(colAnim.from, colAnim.to, easeInOutSine(knobP));
+          colToggleKnob.style.transform = `translateX(${knobV * 24}px)`;
+
+          // Scattered tile illumination
+          const turningOn = colAnim.to === 1;
+          for (let k = 0; k < COLLECTION_ORDER.length; k++) {
+            const tileObj = tiles[COLLECTION_ORDER[k] - 1];
+            const startFrac = (k / 15) * 0.70;
+            const u = clamp((rawP - startFrac) / 0.30, 0, 1);
+            let op;
+            if (turningOn) {
+              if (u <= 0) op = 0;
+              else if (u <= 0.12) op = lerp(0, 0.85, u / 0.12);
+              else if (u <= 0.20) op = lerp(0.85, 0.2, (u - 0.12) / 0.08);
+              else op = lerp(0.2, 1, easeOutQuad((u - 0.20) / 0.80));
+            } else {
+              op = 1 - easeOutQuad(u);
+            }
+            tileObj.nightLayer.style.opacity = op;
+            tileObj.topMeta.style.color = mixRgb(RGB_INK, RGB_NIGHT_TEXT, op);
+          }
+
+          if (rawP >= 1) colAnim = null;
+        } else {
+          colToggleKnob.style.transform = `translateX(${colVal * 24}px)`;
+          tiles.forEach(tileObj => {
+            tileObj.nightLayer.style.opacity = colVal;
+            tileObj.topMeta.style.color = mixRgb(RGB_INK, RGB_NIGHT_TEXT, colVal);
+          });
+        }
+        colSec.style.backgroundColor = mixRgb(RGB_PAPER, RGB_NIGHT, colVal);
+        colSec.style.color = mixRgb(RGB_INK, RGB_NIGHT_TEXT, colVal);
+        colToggleBtn.style.backgroundColor = `rgba(${Math.round(lerp(22, 255, colVal))}, ${Math.round(lerp(21, 217, colVal))}, ${Math.round(lerp(20, 160, colVal))}, ${lerp(0.14, 0.28, colVal).toFixed(3)})`;
+
+        /* 6. SECTION TRANSITION & NAV INTERPOLATION */
+        let navDark = getSectionDarkness(activeSec);
+        if (secAnim) {
+          const sp = clamp((now - secAnim.start) / secAnim.dur, 0, 1);
+          const se = easeInOutQuint(sp);
+
+          sections.forEach((s, i) => {
+            if (i === secAnim.to) {
+              s.classList.add('is-visible');
+              s.style.zIndex = secAnim.dir > 0 ? 20 : 10;
+              s.style.transform = secAnim.dir > 0
+                ? `translateY(${(1 - se) * 100}%)`
+                : `translateY(${-30 * (1 - se)}%)`;
+              dims[i].style.opacity = secAnim.dir > 0 ? 0 : (1 - se) * 0.55;
+            } else if (i === secAnim.from) {
+              s.classList.add('is-visible');
+              s.style.zIndex = secAnim.dir > 0 ? 10 : 20;
+              s.style.transform = secAnim.dir > 0
+                ? `translateY(${-se * 30}%)`
+                : `translateY(${se * 100}%)`;
+              dims[i].style.opacity = secAnim.dir > 0 ? se * 0.55 : 0;
+            } else {
+              s.classList.remove('is-visible');
+              s.style.zIndex = 1;
+              dims[i].style.opacity = 0;
+            }
+          });
+
+          navDark = lerp(getSectionDarkness(secAnim.from), getSectionDarkness(secAnim.to), se);
+
+          if (sp >= 1) {
+            sections.forEach((s, i) => {
+              s.classList.toggle('is-visible', i === activeSec);
+              s.style.zIndex = i === activeSec ? 10 : 1;
+              s.style.transform = 'translateY(0%)';
+              dims[i].style.opacity = 0;
+            });
+            secAnim = null;
+          }
+        } else {
+          sections.forEach((s, i) => {
+            s.classList.toggle('is-visible', i === activeSec);
+            s.style.zIndex = i === activeSec ? 10 : 1;
+            s.style.transform = 'translateY(0%)';
+            dims[i].style.opacity = 0;
+          });
+        }
+
+        navEl.style.backgroundColor = mixRgb(RGB_PAPER, RGB_NIGHT, navDark);
+        navEl.style.color = mixRgb(RGB_INK, RGB_NIGHT_TEXT, navDark);
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
